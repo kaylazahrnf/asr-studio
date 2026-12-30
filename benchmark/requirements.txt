@@ -1,0 +1,8 @@
+# Dependensi benchmark (dijalankan di Google Colab dengan GPU).
+# numpy dan torch sudah tersedia di Colab.
+openai-whisper
+jiwer>=3.0
+pandas>=2.0
+numpy>=1.24
+soundfile>=0.12
+tabulate>=0.9

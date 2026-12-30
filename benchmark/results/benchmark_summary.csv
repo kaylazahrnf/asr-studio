@@ -1,0 +1,7 @@
+﻿prompt,model,WER_makro,WER_mikro,CER_makro,dialect_recall,RTF,n_file
+with,large-v3,42.0,35.42,27.67,71.97,0.205,32
+with,medium,50.55,43.21,34.69,75.53,0.167,32
+with,small,55.31,48.0,35.27,71.29,0.095,32
+without,large-v3,42.22,35.76,27.99,68.4,0.185,32
+without,medium,44.46,37.79,29.21,76.47,0.153,32
+without,small,51.05,45.83,29.61,72.42,0.088,32

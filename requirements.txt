@@ -1,0 +1,21 @@
+# Dependensi aplikasi ASR Studio. Versi dikunci sesuai lingkungan pengujian (Python 3.10).
+streamlit==1.64.0
+faster-whisper==1.2.1
+ctranslate2==4.8.5
+jiwer==4.0.0
+noisereduce==3.0.3
+soundfile==0.14.0
+numpy==2.2.6
+pandas==2.3.3
+python-docx==1.2.0
+wordcloud==1.9.6
+matplotlib==3.10.9
+
+# Unduh audio YouTube. Sengaja tidak dikunci: versi lama sering berhenti
+# berfungsi setiap kali YouTube berubah.
+yt-dlp>=2026.10.21
+
+# Terjemahan kalimat Jawa/Sunda (NLLB-200)
+torch==2.14.1
+transformers==5.20.2
+sentencepiece==0.2.2

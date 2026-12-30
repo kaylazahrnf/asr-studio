@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#1E4FD8"
+backgroundColor = "#F7F9FF"
+secondaryBackgroundColor = "#EEF3FF"
+textColor = "#0A1633"
+
+[server]
+# Hanya bisa dibuka dari komputer ini, bukan dari perangkat lain di jaringan yang sama.
+address = "localhost"
+maxUploadSize = 200
+# Tanpa ini, Streamlit menunggu isian email di terminal saat pertama kali dijalankan.
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

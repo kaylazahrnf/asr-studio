@@ -1,0 +1,45 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Data lokal aplikasi
+data_lokal/
+
+# Data penelitian: rekaman, transkrip acuan, dan keluarannya.
+# Disimpan terpisah di Google Drive, JANGAN diunggah ke GitHub.
+audio/
+ground_truth/
+metadata.csv
+benchmark_output*/
+transcripts/
+comparisons/
+cache/
+confusion_pairs.csv
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.opus
+*.mp4
+*.webm
+
+# Hasil unduhan aplikasi (berisi transkrip)
+*.json
+*.docx
+*.srt
+*.vtt
+*.zip
+
+# Kredensial
+.env
+.streamlit/secrets.toml
+
+# Sistem operasi dan editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
