@@ -5,8 +5,6 @@ Panduan ini menganggap aplikasi sudah terpasang. Bila belum, ikuti
 
 ## Memulai transkripsi
 
-![Halaman Transkripsi](images/home.png)
-
 1. Jalankan `run.bat`. Aplikasi terbuka di <http://localhost:8501>.
 2. Pada **Sumber audio**, unggah maksimal 3 berkas (masing-masing maksimal 60 menit dan
    200 MB) atau tempel tautan YouTube.
@@ -33,8 +31,6 @@ Waktu diukur di laptop Intel Core i3-1005G1, RAM 8 GB, tanpa GPU.
 - **Reduksi noise** hanya untuk rekaman yang bising. Proses menjadi lebih lama.
 
 ## Memeriksa dan mengoreksi hasil
-
-![Hasil transkripsi](images/transcript.png)
 
 - **Mode Baca:** klik kalimat untuk memutar audionya. Kata bergaris bawah titik-titik
   adalah istilah Jawa atau Sunda; arahkan kursor untuk melihat artinya.

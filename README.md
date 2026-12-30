@@ -39,23 +39,13 @@ Untuk penggunaan selanjutnya, cukup jalankan `run.bat` dan biarkan jendela termi
 > Setiap model hanya diunduh saat pertama kali digunakan: `small` ±0,5 GB, `medium` ±1,5 GB, `large-v3` ±3 GB, dan model terjemahan ±2,5 GB. Untuk mencoba aplikasi pertama kali, gunakan model `small` dengan audio berdurasi 1–2 menit.
 
 <details>
-<summary>Instalasi manual, Linux, dan macOS</summary>
-
-Windows (PowerShell):
+<summary>Instalasi manual lewat PowerShell</summary>
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 .\run.bat
-```
-
-Linux/macOS (belum diuji):
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-bash run.sh
 ```
 
 </details>
@@ -86,7 +76,7 @@ asr-studio/
 ├── benchmark/          Skrip evaluasi model dan ringkasan hasil
 ├── docs/               Panduan pengguna dan penjelasan arsitektur
 ├── setup.bat           Instalasi untuk Windows
-├── run.bat / run.sh    Menjalankan aplikasi
+├── run.bat             Menjalankan aplikasi
 └── requirements.txt    Dependensi Python
 ```
 
@@ -102,8 +92,8 @@ Rekaman dan transkrip acuan **tidak disertakan** dalam repositori ini karena mem
 - Aplikasi dirancang untuk satu pengguna di satu komputer. Karena semua tab browser menggunakan riwayat yang sama, aplikasi tidak disarankan untuk dipasang di server publik tanpa sistem pemisahan pengguna.
 - Hasil tidak tersimpan setelah aplikasi ditutup, jadi pastikan untuk mengunduhnya terlebih dahulu.
 
-## Komponen pihak ketiga
+## Sumber dan lisensi
 
-Aplikasi ini menggunakan Whisper, NLLB-200, dan leksikon NusaX. Perlu diperhatikan bahwa model terjemahan NLLB-200 **hanya boleh digunakan untuk keperluan non-komersial**.
-
-Informasi selengkapnya tersedia di [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Transkripsi:** [Whisper](https://github.com/openai/whisper) melalui [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (MIT)
+- **Terjemahan:** [NLLB-200](https://huggingface.co/facebook/nllb-200-distilled-600M) dari Meta ([CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), **hanya untuk keperluan non-komersial**)
+- **Kamus dialek:** diolah dari [NusaX](https://github.com/IndoNLP/nusax) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Arah kata dibalik, kata umum bahasa Indonesia dibuang, dan 47 kata ditambahkan secara manual. Kamus hasil olahan ini menggunakan lisensi yang sama.

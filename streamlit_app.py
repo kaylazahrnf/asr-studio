@@ -5,7 +5,7 @@ Hanya mengurus kerangka: konfigurasi halaman, tema, logo, dan navigasi atas
 (Transkripsi · Riwayat sesi · Panduan). Isi setiap halaman ada di app/views.py;
 logika transkripsi tetap di asr_core.py dan app/pipeline.py.
 
-Jalankan: run.bat (Windows) atau run.sh (Linux/macOS).
+Jalankan: run.bat
 Membutuhkan Streamlit 1.64 (navigasi atas & komponen dua arah v2).
 """
 
@@ -32,7 +32,7 @@ views.PAGES.update(pages)
 
 # Peringatan bila tema dari .streamlit/config.toml tidak terbaca.
 if str(st.get_option("theme.primaryColor") or "").lower() != cfg.COLOR_PRIMARY.lower():
-    st.warning("Tema belum terbaca. Jalankan aplikasi lewat run.bat (Windows) atau run.sh, "
+    st.warning("Tema belum terbaca. Jalankan aplikasi lewat run.bat, "
                "atau pastikan folder .streamlit berada di folder yang sama dengan streamlit_app.py.")
 
 st.navigation(list(pages.values()), position="top").run()
