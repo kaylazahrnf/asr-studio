@@ -1,52 +1,42 @@
+
 # ASR Studio
 
-Aplikasi web lokal untuk mentranskripsi rekaman wawancara berbahasa Indonesia yang
-bercampur bahasa Jawa dan Sunda. Rekaman diproses di komputer sendiri dan tidak dikirim
-ke layanan pihak ketiga.
-
-Dikembangkan dalam Kerja Praktik di Human Centric Engineering Research Center (HUMIC),
-Universitas Telkom.
-
-![Tampilan hasil transkripsi](docs/images/transcript.png)
+Aplikasi web lokal untuk mentranskripsi rekaman wawancara berbahasa Indonesia yang bercampur dengan bahasa Jawa dan Sunda.
 
 ## Fitur
 
-- Transkripsi hingga 3 berkas audio sekaligus, atau dari tautan YouTube
-- Pilihan model Whisper: `small`, `medium` (bawaan), dan `large-v3`
-- Transkrip tersinkron dengan audio: klik kalimat untuk memutar bagian itu
-- Mode koreksi per kalimat, dengan label "Perlu ditinjau" untuk bagian yang meragukan
-- Kamus dialek Jawa/Sunda dan terjemahan kalimat ke Bahasa Indonesia
-- Hitung WER, CER, dan dialect recall bila tersedia transkrip acuan
-- Unduh hasil sebagai Word, teks, subtitle, atau JSON
+- Transkripsi hingga 3 file audio sekaligus atau langsung dari link YouTube
+- Pilihan model Whisper: `small`, `medium`, dan `large-v3`
+- Transkrip yang tersinkron dengan audio, cukup klik kalimat untuk memutar bagian tersebut
+- Koreksi transkrip per kalimat, dengan label "Perlu ditinjau" pada bagian yang meragukan
+- Kamus dialek Jawa dan Sunda serta terjemahan kalimat ke bahasa Indonesia
+- Perhitungan WER, CER, dan dialect recall jika tersedia transkrip acuan
+- Unduh hasil dalam format Word, teks, subtitle, atau JSON
 
 ## Instalasi (Windows)
 
-### 1. Siapkan prasyarat
+### 1. Siapkan kebutuhan instalasi
 
 | Kebutuhan | Keterangan |
 |---|---|
-| [Python 3.10](https://www.python.org/downloads/release/python-31011/) | Centang **Add python.exe to PATH** saat memasang |
-| FFmpeg | Buka Terminal, jalankan `winget install Gyan.FFmpeg` |
-| RAM 8 GB | Spesifikasi minimum yang sudah diuji |
-| Ruang disk ±10 GB | Untuk pustaka dan semua model |
-| Internet | Hanya untuk instalasi, unduhan model pertama, dan fitur YouTube |
+| [Python 3.10](https://www.python.org/downloads/release/python-31011/) | Centang **Add python.exe to PATH** saat instalasi |
+| FFmpeg | Buka Terminal, lalu jalankan `winget install Gyan.FFmpeg` |
+| RAM 8 GB | Spesifikasi minimum yang telah diuji |
+| Ruang disk ±10 GB | Untuk menyimpan pustaka dan seluruh model |
+| Internet | Hanya diperlukan saat instalasi, pertama kali mengunduh model, dan menggunakan fitur YouTube |
 
 ### 2. Unduh kode
 
-Klik **Code → Download ZIP** di halaman ini, lalu ekstrak. Pengguna Git bisa memakai
-`git clone`.
+Klik **Code → Download ZIP** di halaman ini, lalu ekstrak file tersebut. Jika menggunakan Git, cukup jalankan `git clone`.
 
-### 3. Pasang dan jalankan
+### 3. Instal dan jalankan aplikasi
 
-1. Klik dua kali **`setup.bat`**. Cukup sekali; tunggu sampai muncul `[SELESAI]`.
-2. Klik dua kali **`run.bat`**. Aplikasi terbuka di <http://localhost:8501>.
+1. Klik dua kali **`setup.bat`**, lalu tunggu hingga muncul `[SELESAI]`. Langkah ini cukup dilakukan sekali.
+2. Klik dua kali **`run.bat`**. Aplikasi akan terbuka di <http://localhost:8501>.
 
-Untuk pemakaian berikutnya, cukup jalankan `run.bat`. Biarkan jendelanya terbuka selama
-aplikasi dipakai.
+Untuk penggunaan selanjutnya, cukup jalankan `run.bat` dan biarkan jendela terminal tetap terbuka selama aplikasi digunakan.
 
-> Model diunduh satu kali saat pertama dipakai: `small` ±0,5 GB, `medium` ±1,5 GB,
-> `large-v3` ±3 GB, dan model terjemahan ±2,5 GB. Untuk percobaan pertama, gunakan
-> `small` dengan audio 1–2 menit.
+> Setiap model hanya diunduh saat pertama kali digunakan: `small` ±0,5 GB, `medium` ±1,5 GB, `large-v3` ±3 GB, dan model terjemahan ±2,5 GB. Untuk mencoba aplikasi pertama kali, gunakan model `small` dengan audio berdurasi 1–2 menit.
 
 <details>
 <summary>Instalasi manual, Linux, dan macOS</summary>
@@ -70,13 +60,11 @@ bash run.sh
 
 </details>
 
-Cara memakai setiap fitur dan solusi masalah umum ada di
-[panduan pengguna](docs/user-guide.md).
+Cara menggunakan setiap fitur dan mengatasi masalah umum bisa dilihat di [panduan pengguna](docs/user-guide.md).
 
 ## Hasil benchmark
 
-Diuji pada 32 rekaman wawancara (±4 jam, 25.861 kata) dengan `openai-whisper` di GPU T4.
-Angka adalah WER mikro; makin kecil makin baik.
+Pengujian dilakukan pada 32 rekaman wawancara (±4 jam, 25.861 kata) menggunakan `openai-whisper` dengan GPU T4. Hasil ditampilkan dalam WER mikro, dengan nilai yang lebih kecil menunjukkan hasil yang lebih baik.
 
 | Model | Tanpa kosakata dialek | Dengan kosakata dialek |
 |---|---:|---:|
@@ -84,40 +72,38 @@ Angka adalah WER mikro; makin kecil makin baik.
 | `medium` | 37,79% | 43,21% |
 | `large-v3` | 35,76% | **35,42%** |
 
-`large-v3` paling akurat, tetapi lambat tanpa GPU. Karena itu aplikasi memakai `medium`
-sebagai bawaan. Rincian dan cara menjalankan ulang ada di [benchmark](benchmark/README.md).
+Model `large-v3` memberikan hasil paling akurat, tetapi membutuhkan waktu lebih lama jika dijalankan tanpa GPU. Oleh karena itu, `medium` dipilih sebagai model bawaan aplikasi.
+
+Rincian hasil pengujian dan cara menjalankan ulang pengujian tersedia di [benchmark](benchmark/README.md).
 
 ## Struktur repositori
 
 ```
 asr-studio/
-├── streamlit_app.py     Titik masuk aplikasi
-├── asr_core.py          Logika inti, dipakai aplikasi dan benchmark
-├── app/                 Halaman, pemrosesan, kamus dialek, dan ekspor
-├── benchmark/           Skrip evaluasi model dan ringkasan hasilnya
-├── docs/                Panduan pengguna dan penjelasan arsitektur
-├── setup.bat            Instalasi (Windows)
-├── run.bat / run.sh     Menjalankan aplikasi
-└── requirements.txt     Dependensi Python
+├── streamlit_app.py    File utama untuk menjalankan aplikasi
+├── asr_core.py         Logika inti aplikasi dan benchmark
+├── app/                Halaman, pemrosesan, kamus dialek, dan ekspor
+├── benchmark/          Skrip evaluasi model dan ringkasan hasil
+├── docs/               Panduan pengguna dan penjelasan arsitektur
+├── setup.bat           Instalasi untuk Windows
+├── run.bat / run.sh    Menjalankan aplikasi
+└── requirements.txt    Dependensi Python
 ```
 
-Penjelasan tiap modul: [arsitektur](docs/architecture.md).
+Penjelasan lebih lanjut mengenai setiap modul tersedia di [arsitektur](docs/architecture.md).
 
 ## Data penelitian
 
-Rekaman dan transkrip acuan **tidak disertakan** di repositori ini karena berisi wawancara
-yang bersifat sensitif. Data disimpan terpisah dan hanya dibagikan kepada pihak yang
-berwenang di HUMIC.
+Rekaman dan transkrip acuan **tidak disertakan** dalam repositori ini karena memuat informasi wawancara yang bersifat sensitif. Data disimpan secara terpisah dan hanya dibagikan kepada pihak yang berwenang di HUMIC.
 
 ## Batasan
 
-- Hasil transkripsi dan terjemahan dibuat oleh mesin dan tetap perlu diperiksa manusia.
-- Dirancang untuk satu pengguna di satu komputer. Semua tab browser melihat riwayat yang
-  sama, jadi jangan dipasang di server publik tanpa menambahkan pemisahan pengguna.
-- Hasil hilang saat aplikasi ditutup; unduh lebih dulu.
+- Hasil transkripsi dan terjemahan dihasilkan secara otomatis sehingga tetap perlu diperiksa secara manual.
+- Aplikasi dirancang untuk satu pengguna di satu komputer. Karena semua tab browser menggunakan riwayat yang sama, aplikasi tidak disarankan untuk dipasang di server publik tanpa sistem pemisahan pengguna.
+- Hasil tidak tersimpan setelah aplikasi ditutup, jadi pastikan untuk mengunduhnya terlebih dahulu.
 
 ## Komponen pihak ketiga
 
-Aplikasi ini memakai Whisper, NLLB-200, dan leksikon NusaX. Model terjemahan NLLB-200
-**hanya boleh dipakai untuk keperluan non-komersial**. Selengkapnya di
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Aplikasi ini menggunakan Whisper, NLLB-200, dan leksikon NusaX. Perlu diperhatikan bahwa model terjemahan NLLB-200 **hanya boleh digunakan untuk keperluan non-komersial**.
+
+Informasi selengkapnya tersedia di [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
